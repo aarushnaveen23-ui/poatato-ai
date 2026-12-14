@@ -1,33 +1,31 @@
 # Potato AI Studio
 
-This is the GitHub repository for the Potato AI Studio desktop project.
+Potato AI Studio is a Windows desktop AI assistant project. The intended release build combines a Python backend and reasoning brain, a React user interface, and an Electron desktop shell.
 
-## Import the complete source
+## Source package
 
-The ChatGPT GitHub connection can commit text files but cannot transfer the local binary ZIP directly into GitHub. A one-step local importer has been added.
+The complete source package is prepared separately as `PotatoAI-Studio-Source.zip`. It contains the app source, brain/reasoning code, training scripts and dataset manifests, training/evaluation records, frontend, Electron shell, tests, and Windows setup/build scripts.
+
+**Repository status:** the source files have not yet been committed to this repository. The temporary `IMPORT_POTATO_AI_STUDIO.bat` helper has been removed as requested. To add the prepared source package from a Windows clone:
 
 1. Download `PotatoAI-Studio-Source.zip` from the ChatGPT conversation.
-2. Clone this repository to your Windows PC (or open its existing local clone).
-3. Place `PotatoAI-Studio-Source.zip` in the repository root, beside `IMPORT_POTATO_AI_STUDIO.bat`.
-4. Double-click `IMPORT_POTATO_AI_STUDIO.bat`.
-5. The script extracts all project source into `PotatoAI-Studio/`, stages it, commits it, and pushes to the public `main` branch.
+2. Extract it into the cloned repository's root folder. It creates `PotatoAI-Studio\`.
+3. In PowerShell, from the repository root, run:
 
-Requirements: Git for Windows installed and signed in for `git push`.
+```powershell
+git add PotatoAI-Studio
+git commit -m "Add complete PotatoAI Studio desktop source"
+git push origin main
+```
 
 ## Build on Windows
 
-After the source import completes:
+After the source folder is present:
 
-1. Open `PotatoAI-Studio/`.
+1. Open `PotatoAI-Studio\`.
 2. Run `INSTALL_DEPENDENCIES.bat`.
 3. Run `BUILD_EXE.bat`.
 
-## What's included
+## Model weights
 
-The source package contains the Python backend, app reasoning engine, React frontend, Electron desktop shell, training scripts, dataset manifests, training logs, model cards, evaluation tools, tests, and Windows build scripts.
-
-## Model weights and API keys
-
-The source archive does not contain the base GGUF model weights or the Adapter 0.2 binary. It includes the training code and records, not those trained binary weights. The supported local base-model inference path does not need an API key, but downloading model weights requires an internet connection.
-
-Training metadata identifies Qwen3.5 9B as the teacher and Qwen3.5 4B as the adapter base; it does not establish Fable/Claude as the teacher.
+The source package includes training code, manifests, metadata, and records. It does **not** include the base GGUF model weights or the Adapter 0.2 binary. Training metadata identifies Qwen3.5 9B as the teacher and Qwen3.5 4B as the adapter base.
