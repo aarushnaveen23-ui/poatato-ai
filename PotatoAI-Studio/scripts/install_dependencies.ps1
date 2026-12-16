@@ -81,7 +81,7 @@ try {
 
     # Avoid nested quotes in the python -c argument. Windows PowerShell 5.1 can
     # otherwise strip embedded quotes while preparing native command arguments.
-    $importCheck = 'import fastapi, uvicorn, potato_ai; import brain.reasoning.engine'
+    $importCheck = 'import fastapi, uvicorn, potato_ai; import potato_ai.main; import brain.reasoning.engine'
     & $python -c $importCheck
     $importExitCode = $LASTEXITCODE
     if ($importExitCode -ne 0) {
